@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings - Capture Moments{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-5">
+        <i class="bi bi-calendar2-check"></i> My Bookings
+    </h2>
+
+    <div id="bookingsContainer">
+        <div class="text-center py-5">
+            <div class="spinner-border" role="status" style="color: var(--accent-gold);">
+                <span class="visually-hidden">Loading bookings...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadMyBookings() {
+    console.log('🔄 Loading bookings...');
+    const container = document.getElementById('bookingsContainer');
+    
+    try {
+        // Fetch with AJAX header to trigger JSON response
+        const response = await fetch('/my-bookings', {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        console.log('Response status:', response.status);
+        const data = await response.json();
+        console.log('Bookings data:', data);
+        
+        if (!response.ok) {
+            console.error('Error response:', data);
+            container.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-circle"></i> ${data.error || 'Failed to load bookings'}</div>`;
+            return;
+        }
+        
+        const bookings = data.bookings || [];
+        console.log('Bookings count:', bookings.length);
+        
+        if (bookings.length === 0) {
+            container.innerHTML = `
+                <div class="alert alert-info" style="background-color: rgba(100, 150, 200, 0.1); border-color: rgba(100, 150, 200, 0.3); color: #7db8ff;">
+                    <i class="bi bi-info-circle"></i>
+                    You haven't made any bookings yet.<br>
+                    <a href="/dashboard" style="color: var(--accent-gold); font-weight: 600;">Browse photographers</a> to book your first session!
+                </div>
+            `;
+            return;
+        }
+        
+        // Get photographer mapping
+        const photographerMap = {
+            'PHOTO001': 'Sarah Johnson',
+            'PHOTO002': 'Michael Chen',
+            'PHOTO003': 'Emma Williams',
+            'PHOTO004': 'David Rodriguez'
+        };
+        
+        // Format event type
+        const formatEventType = (type) => {
+            const types = {
+                'WEDDING': 'Wedding Photography',
+                'PORTRAIT': 'Portrait Session',
+                'CORPORATE': 'Corporate Event',
+                'EVENT': 'Event Photography',
+                'COMMERCIAL': 'Commercial Photography'
+            };
+            return types[type] || type;
+        };
+        
+        container.innerHTML = bookings.map(b => {
+            const bookingId = b.booking_id || b.PK || 'Unknown';
+            const photographerId = b.photographer_id || 'Unknown';
+            const photographerName = photographerMap[photographerId] || photographerId;
+            const eventType = b.event_type || 'Unknown';
+            const eventDate = b.event_date || 'TBD';
+            const status = b.status || 'Pending';
+            const notes = b.notes || '';
+            const createdAt = b.created_at || new Date().toISOString();
+            
+            let formattedDate = eventDate;
+            try {
+                const date = new Date(eventDate);
+                if (!isNaN(date.getTime())) {
+                    formattedDate = date.toLocaleDateString('en-US', { 
+                        weekday: 'short',
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                }
+            } catch (e) {
+                console.error('Date parsing error:', e);
+            }
+            
+            let createdDate = new Date().toLocaleDateString();
+            try {
+                const date = new Date(createdAt);
+                if (!isNaN(date.getTime())) {
+                    createdDate = date.toLocaleDateString('en-US', { 
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                }
+            } catch (e) {
+                console.error('Created date parsing error:', e);
+            }
+            
+            const statusColor = status === 'Pending' ? 'bg-warning' : status === 'Confirmed' ? 'bg-success' : 'bg-secondary';
+            
+            return `
+                <div class="card mb-4" style="border: 1px solid rgba(212, 165, 116, 0.15); transition: all 0.3s;">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5 class="card-title" style="color: var(--accent-gold); margin-bottom: 1rem;">
+                                    <i class="bi bi-camera"></i> ${photographerName}
+                                </h5>
+                                <div style="display: grid; gap: 0.75rem;">
+                                    <p class="mb-0" style="color: var(--text-muted);">
+                                        <strong style="color: var(--text-light);">Event Type:</strong> 
+                                        <span class="badge bg-info">${formatEventType(eventType)}</span>
+                                    </p>
+                                    <p class="mb-0" style="color: var(--text-muted);">
+                                        <strong style="color: var(--text-light);">Event Date:</strong> 
+                                        <i class="bi bi-calendar"></i> ${formattedDate}
+                                    </p>
+                                    <p class="mb-0" style="color: var(--text-muted);">
+                                        <strong style="color: var(--text-light);">Status:</strong> 
+                                        <span class="badge ${statusColor}">${status}</span>
+                                    </p>
+                                    ${notes ? `<p class="mb-0" style="color: var(--text-muted);"><strong style="color: var(--text-light);">Notes:</strong> <em>${notes}</em></p>` : ''}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div style="background-color: var(--secondary-dark); padding: 1.5rem; border-radius: 4px; border: 1px solid rgba(212, 165, 116, 0.1); text-align: center; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                    <div>
+                                        <small style="color: var(--text-muted); display: block; margin-bottom: 1rem;">
+                                            <i class="bi bi-clock-history"></i> Booked ${createdDate}
+                                        </small>
+                                        <div style="background-color: var(--tertiary-dark); padding: 0.5rem; border-radius: 2px; border: 1px solid rgba(212, 165, 116, 0.2);">
+                                            <code style="color: var(--accent-gold); font-size: 0.75rem;">${bookingId.substring(0, 12)}</code>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 1rem;">
+                                        <a href="/booking-confirmation/${bookingId}" class="btn btn-sm btn-outline-primary w-100" style="border-color: var(--accent-gold); color: var(--accent-gold);">
+                                            <i class="bi bi-eye"></i> View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        
+        console.log('✅ Bookings loaded successfully');
+    } catch (error) {
+        console.error('❌ Error loading bookings:', error);
+        container.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> Error: ${error.message}</div>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('📄 My Bookings page loaded');
+    loadMyBookings();
+});
+</script>
+{% endblock %}

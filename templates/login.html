@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Capture Moments{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg" style="border-radius: 4px; border: 1px solid rgba(212, 165, 116, 0.2);">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4" style="font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;">
+                        <i class="bi bi-camera" style="color: var(--accent-gold);"></i> Sign In
+                    </h2>
+
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required autofocus placeholder="Enter your username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required placeholder="Enter your password">
+                        </div>
+
+                        <div id="loginMessage"></div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3" style="padding: 0.75rem;">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign In
+                        </button>
+                    </form>
+
+                    <p class="text-center mt-4">
+                        New to Capture Moments? <a href="/register" style="color: var(--accent-gold); font-weight: 600;">Create account</a>
+                    </p>
+
+                    <hr style="border-color: rgba(212, 165, 116, 0.2);">
+                    
+                    <div class="alert" style="background-color: rgba(212, 165, 116, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); color: var(--text-light);">
+                        <div style="color: var(--accent-gold); font-weight: 700; margin-bottom: 0.75rem;">
+                            <i class="bi bi-star-fill"></i> Demo Accounts Available
+                        </div>
+                        <small>Try these test accounts (no AWS setup required):</small>
+                        
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(212, 165, 116, 0.2);">
+                            <div style="margin-bottom: 1rem;">
+                                <div style="color: var(--accent-gold); font-weight: 600; margin-bottom: 0.5rem;">Client Account</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                                    Username: <code style="background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 2px;">demo</code><br>
+                                    Password: <code style="background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 2px;">demo123</code>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="color: var(--accent-gold); font-weight: 600; margin-bottom: 0.5rem;">Admin Account</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                                    Username: <code style="background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 2px;">admin</code><br>
+                                    Password: <code style="background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 2px;">admin123</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const messageDiv = document.getElementById('loginMessage');
+    
+    if (!username || !password) {
+        messageDiv.innerHTML = '<div class="alert alert-danger"><i class="bi bi-exclamation-circle"></i> Please enter username and password</div>';
+        return;
+    }
+    
+    try {
+        const response = await apiCall('/login', 'POST', {
+            username: username,
+            password: password
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            messageDiv.innerHTML = '<div class="alert alert-success"><i class="bi bi-check-circle-fill"></i> Login successful! Redirecting...</div>';
+            setTimeout(() => {
+                window.location.href = result.redirect || '/dashboard';
+            }, 500);
+        } else {
+            messageDiv.innerHTML = `<div class="alert alert-danger"><i class="bi bi-x-circle-fill"></i> ${result.error || 'Login failed'}</div>`;
+        }
+    } catch (error) {
+        messageDiv.innerHTML = '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> Login failed. Please try again.</div>';
+        console.error('Login error:', error);
+    }
+});
+</script>
+
+{% endblock %}

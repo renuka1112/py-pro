@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block title %}Photographer Profile - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Photographer Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-grow-1">
+                            <h1 class="mb-0" id="photographerName">Loading...</h1>
+                            <p class="text-muted mb-0" id="photographerLocation"></p>
+                        </div>
+                        <div class="text-end">
+                            <div class="rating" id="photographerRating">
+                                <span class="badge bg-warning text-dark">★ 0.0</span>
+                            </div>
+                            <small class="text-muted" id="reviewCount">No reviews</small>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Bio -->
+                    <div class="mb-3">
+                        <h5 class="card-title">About</h5>
+                        <p id="photographerBio" class="text-muted"></p>
+                    </div>
+                    
+                    <!-- Specializations -->
+                    <div class="mb-3">
+                        <h5 class="card-title">Specializations</h5>
+                        <div id="specializationTags"></div>
+                    </div>
+                    
+                    <!-- Portfolio Gallery -->
+                    <div class="mb-3">
+                        <h5 class="card-title">Portfolio Gallery</h5>
+                        <div id="portfolioGallery" class="row g-3">
+                            <!-- Gallery images will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="mb-3">
+                        <h5 class="card-title">Contact Information</h5>
+                        <p>
+                            <strong>Email:</strong> <span id="photographerEmail"></span><br>
+                            <strong>Phone:</strong> <span id="photographerPhone"></span><br>
+                            <strong>Hourly Rate:</strong> $<span id="photographerRate"></span>/hr
+                        </p>
+                    </div>
+                    
+                    <!-- Book Now Button -->
+                    <div id="bookingSection"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Availability</h5>
+                    <div id="availabilityStatus"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reviews Section -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">Client Reviews</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Review Form (if logged in) -->
+                    <div id="reviewFormSection" style="display: none;" class="mb-4">
+                        <h6 class="mb-3">Leave a Review</h6>
+                        <form id="reviewForm">
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                <div id="ratingInput">
+                                    <div class="rate">
+                                        <input type="radio" id="star5" name="rating" value="5" />
+                                        <label for="star5" title="5 stars">★</label>
+                                        <input type="radio" id="star4" name="rating" value="4" />
+                                        <label for="star4" title="4 stars">★</label>
+                                        <input type="radio" id="star3" name="rating" value="3" />
+                                        <label for="star3" title="3 stars">★</label>
+                                        <input type="radio" id="star2" name="rating" value="2" />
+                                        <label for="star2" title="2 stars">★</label>
+                                        <input type="radio" id="star1" name="rating" value="1" />
+                                        <label for="star1" title="1 star">★</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Review</label>
+                                <textarea class="form-control" id="reviewComment" rows="4" 
+                                          placeholder="Share your experience (minimum 10 characters)..."
+                                          required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Reviews List -->
+                    <div id="reviewsList">
+                        <p class="text-muted">Loading reviews...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rate {
+        float: left;
+        height: 46px;
+        padding: 0 10px;
+    }
+    .rate:not(:checked) > input {
+        display: none;
+    }
+    .rate > label {
+        float: right;
+        color: #ddd;
+        font-size: 22px;
+        padding: 0 5px;
+        cursor: pointer;
+    }
+    .rate input:checked ~ .rate > label,
+    .rate:not(:checked) > label:hover,
+    .rate:not(:checked) > label:hover ~ .rate > label {
+        color: #ffc700;
+    }
+    .rate input:checked + label:hover,
+    .rate input:checked ~ .rate > label:hover,
+    .rate > label:hover ~ input:checked ~ .rate > label {
+        color: #cc9000;
+    }
+    
+    .gallery-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .gallery-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    }
+</style>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalImageTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Portfolio image" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const photographerId = window.location.pathname.split('/').pop();
+    let currentPhotographer = null;
+
+    // Load photographer profile
+    async function loadPhotographerProfile() {
+        try {
+            const response = await fetch(`/photographer/${photographerId}`);
+            if (!response.ok) throw new Error('Photographer not found');
+            
+            currentPhotographer = await response.json();
+            displayPhotographerProfile();
+            loadReviews();
+        } catch (error) {
+            document.querySelector('.card-body').innerHTML = 
+                `<div class="alert alert-danger">Failed to load photographer profile: ${error.message}</div>`;
+        }
+    }
+
+    function displayPhotographerProfile() {
+        const p = currentPhotographer;
+        
+        // Basic info
+        document.getElementById('photographerName').textContent = p.name;
+        document.getElementById('photographerLocation').textContent = p.location || 'Location not specified';
+        document.getElementById('photographerBio').textContent = p.bio || 'No bio available';
+        document.getElementById('photographerEmail').textContent = p.email;
+        document.getElementById('photographerPhone').textContent = p.phone || 'Not provided';
+        document.getElementById('photographerRate').textContent = p.hourly_rate || 'TBD';
+        
+        // Rating
+        const ratingBadge = document.getElementById('photographerRating');
+        const rating = typeof p.rating === 'number' ? p.rating : 0;
+        const reviewCount = p.review_count || 0;
+        ratingBadge.innerHTML = `<span class="badge bg-warning text-dark">★ ${rating.toFixed(1)}</span>`;
+        document.getElementById('reviewCount').textContent = `${reviewCount} ${reviewCount === 1 ? 'review' : 'reviews'}`;
+        
+        // Specializations
+        const specTags = (p.specializations || []).map(s => 
+            `<span class="badge bg-info me-2">${s}</span>`
+        ).join('');
+        document.getElementById('specializationTags').innerHTML = specTags || '<span class="text-muted">No specializations listed</span>';
+        
+        // Portfolio Gallery
+        const portfolioGallery = document.getElementById('portfolioGallery');
+        if (p.portfolio_images && p.portfolio_images.length > 0) {
+            const galleryHTML = p.portfolio_images.map(image => `
+                <div class="col-md-4">
+                    <div class="card overflow-hidden shadow-sm" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showFullImage('${image.url}', '${image.title}')">
+                        <img src="${image.url}" class="card-img-top" alt="${image.title}" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <p class="card-text small">${image.title}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            portfolioGallery.innerHTML = galleryHTML;
+        } else {
+            portfolioGallery.innerHTML = '<p class="text-muted col-12">No portfolio images available yet.</p>';
+        }
+        
+        // Availability
+        const availability = p.availability ? 'Available for bookings' : 'Not currently available';
+        const badgeClass = p.availability ? 'bg-success' : 'bg-danger';
+        document.getElementById('availabilityStatus').innerHTML = `<span class="badge ${badgeClass}">${availability}</span>`;
+        
+        // Booking section
+        const bookingSection = document.getElementById('bookingSection');
+        if (p.availability) {
+            bookingSection.innerHTML = `
+                <a href="/dashboard?photographer=${photographerId}" class="btn btn-primary btn-lg w-100">
+                    Book Now
+                </a>
+            `;
+        } else {
+            bookingSection.innerHTML = `<div class="alert alert-info">This photographer is not currently accepting bookings.</div>`;
+        }
+        
+        // Show review form if logged in
+        checkLoginStatus();
+    }
+
+    function showFullImage(url, title) {
+        document.getElementById('modalImage').src = url;
+        document.getElementById('modalImageTitle').textContent = title;
+    }
+
+    // Load reviews
+    async function loadReviews() {
+        try {
+            const response = await fetch(`/photographer/${photographerId}/reviews`);
+            if (!response.ok) throw new Error('Failed to load reviews');
+            
+            const data = await response.json();
+            displayReviews(data.reviews);
+        } catch (error) {
+            console.error('Error loading reviews:', error);
+            document.getElementById('reviewsList').innerHTML = 
+                `<div class="alert alert-danger">Failed to load reviews</div>`;
+        }
+    }
+
+    function displayReviews(reviews) {
+        const container = document.getElementById('reviewsList');
+        
+        if (reviews.length === 0) {
+            container.innerHTML = '<p class="text-muted">No reviews yet. Be the first to review!</p>';
+            return;
+        }
+        
+        const reviewsHTML = reviews.map(review => `
+            <div class="card border-light mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-subtitle">${review.client_name || 'Anonymous'}</h6>
+                        <span class="badge bg-warning text-dark">★ ${review.rating}</span>
+                    </div>
+                    <p class="card-text">${review.comment}</p>
+                    <small class="text-muted">${new Date(review.created_at).toLocaleDateString()}</small>
+                </div>
+            </div>
+        `).join('');
+        
+        container.innerHTML = reviewsHTML;
+    }
+
+    // Check if user is logged in
+    async function checkLoginStatus() {
+        try {
+            const response = await fetch('/health');
+            if (response.ok) {
+                // Check if session exists by trying to load my-bookings
+                const bookingsResponse = await fetch('/my-bookings');
+                if (bookingsResponse.ok) {
+                    document.getElementById('reviewFormSection').style.display = 'block';
+                }
+            }
+        } catch (error) {
+            console.log('User not logged in');
+        }
+    }
+
+    // Handle review form submission
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const rating = parseInt(document.querySelector('input[name="rating"]:checked')?.value);
+        const comment = document.getElementById('reviewComment').value;
+        
+        if (!rating) {
+            alert('Please select a rating');
+            return;
+        }
+        
+        try {
+            const response = await fetch(`/photographer/${photographerId}/review`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ rating, comment })
+            });
+            
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to submit review');
+            }
+            
+            alert('Review submitted successfully!');
+            document.getElementById('reviewForm').reset();
+            loadReviews();
+            loadPhotographerProfile();
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    });
+
+    // Load on page load
+    document.addEventListener('DOMContentLoaded', loadPhotographerProfile);
+</script>
+{% endblock %}

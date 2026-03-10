@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Capture Moments - Professional Photography Booking{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="mb-4">Capture Your Moments</h1>
+        <p class="hero-subtitle">Premium Photography Services at Your Fingertips</p>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem;">Connect with professional photographers for weddings, events, portraits, and more</p>
+        
+        {% if not session.get('user_id') %}
+            <a href="/register" class="btn btn-primary me-3 btn-lg">
+                <i class="bi bi-person-plus-fill"></i> Start Booking
+            </a>
+            <a href="/login" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        {% else %}
+            <a href="/dashboard" class="btn btn-primary me-3 btn-lg">
+                <i class="bi bi-search"></i> Browse Photographers
+            </a>
+            <a href="/my-bookings" class="btn btn-secondary btn-lg">
+                <i class="bi bi-calendar-check-fill"></i> View Bookings
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-6" style="padding: 5rem 0;">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose Capture Moments?</h2>
+        
+        <div class="row g-4 g-lg-5">
+            <!-- Feature 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <h5 class="card-title">Instant Booking</h5>
+                        <p class="card-text">Browse, select, and book professional photographers instantly. Our streamlined platform makes scheduling effortless.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-shield-check-fill"></i>
+                        </div>
+                        <h5 class="card-title">Verified Professionals</h5>
+                        <p class="card-text">All photographers are carefully vetted. View portfolios, ratings, and specializations to find the perfect match.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-hand-thumbs-up-fill"></i>
+                        </div>
+                        <h5 class="card-title">Trusted Reviews</h5>
+                        <p class="card-text">Read authentic reviews and ratings from previous clients. Make informed decisions based on real experiences.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h5 class="card-title">Wide Coverage</h5>
+                        <p class="card-text">Find photographers in your area or across the country. Local expertise, national reach.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-credit-card-fill"></i>
+                        </div>
+                        <h5 class="card-title">Flexible Pricing</h5>
+                        <p class="card-text">Transparent rates with no hidden fees. Choose photographers at every price point that fits your budget.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card photographer-card h-100">
+                    <div class="card-body text-center">
+                        <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                            <i class="bi bi-cloud-check-fill"></i>
+                        </div>
+                        <h5 class="card-title">Cloud Storage</h5>
+                        <p class="card-text">Secure AWS-powered infrastructure ensures your booking data is safe and always accessible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="py-6" style="padding: 5rem 0; background-color: var(--secondary-dark); margin-top: 3rem;">
+    <div class="container">
+        <h2 class="text-center mb-5">Enterprise-Grade Technology</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="p-4 h-100">
+                    <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                        <i class="bi bi-server"></i>
+                    </div>
+                    <h5 class="mb-3">AWS Infrastructure</h5>
+                    <p class="text-muted">Deploy EC2 instances for reliable, high-availability service with enterprise-grade uptime guarantees</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 h-100">
+                    <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                        <i class="bi bi-lightning-fill"></i>
+                    </div>
+                    <h5 class="mb-3">Flask Backend</h5>
+                    <p class="text-muted">Real-time request processing with optimized performance for concurrent users and high-volume bookings</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 h-100">
+                    <div class="fs-1 mb-3" style="color: var(--accent-gold);">
+                        <i class="bi bi-database"></i>
+                    </div>
+                    <h5 class="mb-3">DynamoDB</h5>
+                    <p class="text-muted">Scalable NoSQL database with automatic scaling to handle peak loads and ensure data consistency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-6 text-center" style="padding: 5rem 0;">
+    <div class="container">
+        <h2 class="mb-4">Ready to Capture Your Perfect Moments?</h2>
+        <p class="lead text-muted mb-4">Join thousands of satisfied clients and professional photographers</p>
+        {% if not session.get('user_id') %}
+            <a href="/register" class="btn btn-primary btn-lg">
+                Get Started Today
+            </a>
+        {% else %}
+            <a href="/dashboard" class="btn btn-primary btn-lg">
+                Browse Photographers
+            </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

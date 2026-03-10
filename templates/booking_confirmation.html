@@ -1,0 +1,818 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed - Capture Moments{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, rgba(212, 165, 116, 0.05) 0%, transparent 100%);">
+    <div class="container">
+        <!-- Success Header -->
+        <div class="text-center mb-5" style="animation: fadeInUp 0.6s ease-out;">
+            <div style="display: inline-block; width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                <i class="bi bi-check-lg" style="font-size: 3rem; color: var(--primary-dark);"></i>
+            </div>
+            <h1 style="font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 1rem; color: var(--text-light);">
+                BOOKING CONFIRMED
+            </h1>
+            <p class="lead" style="color: var(--text-muted); font-size: 1.2rem;">
+                Your booking request has been successfully submitted
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Booking Details Card -->
+            <div class="col-lg-8">
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-receipt"></i> Booking Details
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="row mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Booking ID</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <code style="background-color: var(--tertiary-dark); padding: 0.5rem 0.75rem; border-radius: 2px; color: var(--accent-gold); font-weight: 600;">{{ booking_id[:12] if booking_id else 'N/A' }}</code>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Photographer</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-person-circle" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        {{ photographer_name }}
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Type</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span class="badge" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); color: var(--primary-dark);">{{ event_type if event_type else 'TBD' }}</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Date</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-calendar-event" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        {{ event_date if event_date else 'TBD' }}
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span class="badge" style="background-color: rgba(100, 200, 100, 0.3); color: #64c864; border: 1px solid rgba(100, 200, 100, 0.5); padding: 0.5rem 1rem;">Submitted</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if notes %}
+                        <div>
+                            <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Special Notes</label>
+                            <p style="color: var(--text-light); font-style: italic; background-color: var(--tertiary-dark); padding: 1rem; border-left: 3px solid var(--accent-gold); border-radius: 2px; margin: 0.5rem 0 0 0;">{{ notes }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Next Steps Card -->
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-arrow-right-circle"></i> What's Next?
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="timeline">
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">1</div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Confirmation Email</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">We'll send a confirmation email within a few minutes with booking details.</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">2</div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Photographer Contact</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">Your photographer will review and contact you within 24 hours to discuss details.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">3</div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Enjoy Your Session!</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">On the event date, your photographer will capture amazing moments. Edited photos delivered within 5-10 days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Sidebar -->
+            <div class="col-lg-4">
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2); position: sticky; top: 20px;">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">Status</h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="mb-4">
+                            <i class="bi bi-check-circle-fill" style="color: #64c864; font-size: 3rem; margin-right: 1rem;"></i>
+                            <h6 style="color: var(--text-light); font-weight: 600;">Request Successfully Submitted!</h6>
+                        </div>
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Confirmation Status</p>
+                            <p style="color: #64c864; font-weight: 600;">
+                                <i class="bi bi-hourglass-bottom"></i> Awaiting Photographer Response
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-body" style="padding: 2rem; text-align: center;">
+                        <h6 style="color: var(--text-light); margin-bottom: 1rem;">Quick Actions</h6>
+                        <a href="/my-bookings" class="btn btn-primary w-100 mb-2">
+                            <i class="bi bi-calendar-check"></i> My Bookings
+                        </a>
+                        <a href="/dashboard" class="btn btn-secondary w-100 mb-2">
+                            <i class="bi bi-search"></i> Browse More
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.timeline { position: relative; }
+</style>
+
+{% endblock %}
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, rgba(212, 165, 116, 0.05) 0%, transparent 100%);">
+    <div class="container">
+        <!-- Success Header -->
+        <div class="text-center mb-5" style="animation: fadeInUp 0.6s ease-out;">
+            <div style="display: inline-block; width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                <i class="bi bi-check-lg" style="font-size: 3rem; color: var(--primary-dark);"></i>
+            </div>
+            <h1 style="font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 1rem; color: var(--text-light);">
+                BOOKING SUBMITTED
+            </h1>
+            <p class="lead" style="color: var(--text-muted); font-size: 1.2rem;">
+                Your booking request has been sent to the photographer
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Booking Details Card -->
+            <div class="col-lg-8">
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-receipt"></i> Booking Details
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="row mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Booking ID</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <code id="bookingId" style="background-color: var(--tertiary-dark); padding: 0.5rem 0.75rem; border-radius: 2px; color: var(--accent-gold); font-weight: 600;">-</code>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Photographer</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-person-circle" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="photographerName">-</span>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Type</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span id="eventType" class="badge" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); color: var(--primary-dark);"></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Date</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-calendar-event" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="eventDate">-</span>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Hourly Rate</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-currency-dollar" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="hourlyRate">-</span> / hour
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span id="bookingStatus" class="badge" style="background-color: rgba(255, 193, 7, 0.3); color: #ffc107; border: 1px solid rgba(255, 193, 7, 0.5); padding: 0.5rem 1rem;">Pending</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <div id="notesSection" class="d-none">
+                            <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Special Notes</label>
+                            <p id="bookingNotes" style="color: var(--text-light); font-style: italic; background-color: var(--tertiary-dark); padding: 1rem; border-left: 3px solid var(--accent-gold); border-radius: 2px; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Steps Card -->
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-arrow-right-circle"></i> What's Next?
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="timeline">
+                            <!-- Step 1 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        1
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Photographer Review</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">The photographer will review your booking request within 24 hours.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        2
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Confirmation Email</label>
+                                    <p style="color: var(--text-muted); margin: 0;">You'll receive an email confirming the booking details and photographer contact information.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        3
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Communicate & Confirm</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">Coordinate directly with your photographer to finalize details, location, and timing.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div style="display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        4
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Event & Photos</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">Enjoy your photography session! Edited photos will be delivered within 5-10 business days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Sidebar -->
+            <div class="col-lg-4">
+                <!-- Summary Card -->
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2); position: sticky; top: 20px;">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            Summary
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Estimated Duration</p>
+                            <p style="color: var(--text-light); font-size: 1.3rem; font-weight: 600; margin: 0;">
+                                <i class="bi bi-hourglass-split" style="color: var(--accent-gold);"></i> 4 Hours
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Status</p>
+                            <div style="display: flex; align-items: center;">
+                                <i class="bi bi-hourglass-bottom" style="color: #ffc107; font-size: 1.5rem; margin-right: 0.75rem;"></i>
+                                <span style="color: #ffc107; font-weight: 600;">Awaiting Confirmation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-body" style="padding: 2rem; text-align: center;">
+                        <h6 style="color: var(--text-light); margin-bottom: 1rem; letter-spacing: 0.5px;">Questions?</h6>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Check your bookings or contact support</p>
+                        <a href="/my-bookings" class="btn btn-primary w-100 mb-2">
+                            <i class="bi bi-calendar-check"></i> My Bookings
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline {
+    position: relative;
+}
+</style>
+
+<script>
+// Photographer mapping with enhanced data
+const photographerMap = {
+    'PHOTO001': { name: 'Sarah Johnson', rate: 150 },
+    'PHOTO002': { name: 'Michael Chen', rate: 120 },
+    'PHOTO003': { name: 'Emma Wilson', rate: 100 },
+    'PHOTO004': { name: 'David Martinez', rate: 130 }
+};
+
+// Event type formatting
+function formatEventType(type) {
+    const types = {
+        'WEDDING': 'Wedding Photography',
+        'PORTRAIT': 'Portrait Session',
+        'CORPORATE': 'Corporate Event',
+        'EVENT': 'Event Photography',
+        'COMMERCIAL': 'Commercial Photography',
+        'FAMILY': 'Family Photos',
+        'PRODUCT': 'Product Photography',
+        'SPORTS': 'Sports Photography',
+        'LANDSCAPE': 'Landscape Photography',
+        'WILDLIFE': 'Wildlife Photography',
+        'GRADUATION': 'Graduation Photos'
+    };
+    return types[type] || type;
+}
+
+// Load booking details from URL parameter
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✓ Confirmation page loaded');
+    
+    // Try session storage first
+    const sessionBooking = sessionStorage.getItem('lastBooking');
+    console.log('Session storage booking:', sessionBooking ? 'Found' : 'Not found');
+    
+    if (sessionBooking) {
+        try {
+            const booking = JSON.parse(sessionBooking);
+            console.log('✓ Parsed session booking');
+            displayBooking(booking);
+            return;
+        } catch (error) {
+            console.error('✗ Error parsing session:', error);
+        }
+    }
+    
+    // Try localStorage as fallback
+    const localBooking = localStorage.getItem('lastBooking');
+    if (localBooking) {
+        try {
+            const booking = JSON.parse(localBooking);
+            console.log('✓ Parsed local booking');
+            displayBooking(booking);
+            return;
+        } catch (error) {
+ console.error('✗ Error parsing localStorage:', error);
+        }
+    }
+    
+    console.error('✗ No booking data found');
+    document.getElementById('bookingId').textContent = 'No booking data';
+});
+
+function displayBooking(booking) {
+    console.log('Displaying booking:', booking);
+    
+    // Get photographer info
+    const photographer = photographerMap[booking.photographer_id] || 
+                        { name: booking.photographer_id, rate: 150 };
+    
+    // Format date
+    let formattedDate = booking.event_date || 'TBD';
+    try {
+        const eventDate = new Date(booking.event_date);
+        if (!isNaN(eventDate.getTime())) {
+            formattedDate = eventDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+    } catch (e) {
+        console.error('Date formatting error:', e);
+    }
+    
+    // Update DOM
+    document.getElementById('bookingId').textContent = booking.booking_id ? booking.booking_id.substring(0, 12) : 'N/A';
+    document.getElementById('photographerName').textContent = photographer.name;
+    document.getElementById('eventType').textContent = formatEventType(booking.event_type);
+    document.getElementById('eventDate').textContent = formattedDate;
+    document.getElementById('hourlyRate').textContent = '$' + photographer.rate;
+    
+    // Show notes if available
+    if (booking.notes && booking.notes.trim()) {
+        document.getElementById('notesSection').classList.remove('d-none');
+        document.getElementById('bookingNotes').textContent = booking.notes;
+    }
+    
+    console.log('✓ Booking displayed');
+
+        <div class="row g-4">
+            <!-- Booking Details Card -->
+            <div class="col-lg-8">
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-receipt"></i> Booking Details
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="row mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Booking ID</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <code id="bookingId" style="background-color: var(--tertiary-dark); padding: 0.5rem 0.75rem; border-radius: 2px; color: var(--accent-gold); font-weight: 600;">-</code>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Photographer</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-person-circle" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="photographerName">-</span>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Type</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span id="eventType" class="badge" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); color: var(--primary-dark);"></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Event Date</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-calendar-event" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="eventDate">-</span>
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Hourly Rate</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <i class="bi bi-currency-dollar" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>
+                                        <span id="hourlyRate">-</span> / hour
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</label>
+                                    <p style="color: var(--text-light); font-size: 1.1rem; margin: 0.5rem 0 0 0;">
+                                        <span id="bookingStatus" class="badge" style="background-color: rgba(100, 200, 100, 0.3); color: #64c864; border: 1px solid rgba(100, 200, 100, 0.5); padding: 0.5rem 1rem;">Confirmed</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <div id="notesSection" class="d-none">
+                            <label style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Special Notes</label>
+                            <p id="bookingNotes" style="color: var(--text-light); font-style: italic; background-color: var(--tertiary-dark); padding: 1rem; border-left: 3px solid var(--accent-gold); border-radius: 2px; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Steps Card -->
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            <i class="bi bi-arrow-right-circle"></i> What's Next?
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="timeline">
+                            <!-- Step 1 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        1
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Confirmation Email</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">We'll send a confirmation email to your registered email address with all booking details.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        2
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Photographer Contact</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">Your photographer will review your booking and contact you within 24 hours to discuss details and confirm timing.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1); display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        3
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Event Day</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">On your event date, your photographer will arrive at the agreed time and location. Have fun and let us capture those amazing moments!</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div style="display: flex;">
+                                <div style="width: 50px; min-width: 50px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem;">
+                                        4
+                                    </div>
+                                </div>
+                                <div style="margin-left: 1.5rem; flex: 1;">
+                                    <h6 style="color: var(--text-light); font-weight: 600; margin-bottom: 0.5rem;">Photos & Review</h6>
+                                    <p style="color: var(--text-muted); margin: 0;">After the event, you'll receive edited photos within 5-10 business days. We'd love your feedback!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Sidebar -->
+            <div class="col-lg-4">
+                <!-- Summary Card -->
+                <div class="card" style="border: 1px solid rgba(212, 165, 116, 0.2); position: sticky; top: 20px;">
+                    <div class="card-header" style="background-color: var(--secondary-dark); border-bottom: 2px solid rgba(212, 165, 116, 0.2); padding: 1.5rem;">
+                        <h5 style="color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase; margin: 0;">
+                            Summary
+                        </h5>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Estimated Duration</p>
+                            <p style="color: var(--text-light); font-size: 1.3rem; font-weight: 600; margin: 0;">
+                                <i class="bi bi-hourglass-split" style="color: var(--accent-gold);"></i> 4 Hours
+                            </p>
+                        </div>
+
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(212, 165, 116, 0.1);">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Estimated Cost</p>
+                            <p style="color: var(--text-light); font-size: 1.3rem; font-weight: 600; margin: 0;">
+                                <i class="bi bi-currency-dollar" style="color: var(--accent-gold);"></i> <span id="estimatedCost">$600</span>
+                            </p>
+                            <small style="color: var(--text-muted);">Final price to be confirmed with photographer</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Confirmation Status</p>
+                            <div style="display: flex; align-items: center;">
+                                <i class="bi bi-check-circle-fill" style="color: #64c864; font-size: 1.5rem; margin-right: 0.75rem;"></i>
+                                <span style="color: #64c864; font-weight: 600;">Request Submitted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="card mt-4" style="border: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div class="card-body" style="padding: 2rem; text-align: center;">
+                        <h6 style="color: var(--text-light); margin-bottom: 1rem; letter-spacing: 0.5px;">Need Help?</h6>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Contact our support team for assistance</p>
+                        <a href="mailto:support@capturemoments.local" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-envelope"></i> Email Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-5 mb-5">
+            <div class="col-md-6">
+                <a href="/my-bookings" class="btn btn-primary w-100" style="padding: 0.75rem 2rem; font-weight: 600; letter-spacing: 1px;">
+                    <i class="bi bi-calendar-check-fill"></i> View My Bookings
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="/" class="btn btn-secondary w-100" style="padding: 0.75rem 2rem; font-weight: 600; letter-spacing: 1px;">
+                    <i class="bi bi-house"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline {
+    position: relative;
+}
+</style>
+
+<script>
+// Sample photographer mapping
+const photographerMap = {
+    'PHOTO001': { name: 'Sarah Johnson', rate: 150 },
+    'PHOTO002': { name: 'Michael Chen', rate: 120 },
+    'PHOTO003': { name: 'Emma Williams', rate: 130 },
+    'PHOTO004': { name: 'David Rodriguez', rate: 140 }
+};
+
+// Event type formatting
+function formatEventType(type) {
+    const types = {
+        'WEDDING': 'Wedding Photography',
+        'PORTRAIT': 'Portrait Session',
+        'CORPORATE': 'Corporate Event',
+        'EVENT': 'Event Photography',
+        'COMMERCIAL': 'Commercial Photography'
+    };
+    return types[type] || type;
+}
+
+// Load booking details from URL parameter
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Confirmation page loaded');
+    
+    // Try session storage first
+    const sessionBooking = sessionStorage.getItem('lastBooking');
+    console.log('Session storage data:', sessionBooking);
+    
+    if (sessionBooking) {
+        try {
+            const booking = JSON.parse(sessionBooking);
+            console.log('Booking data parsed:', booking);
+            displayBooking(booking);
+            return;
+        } catch (error) {
+            console.error('Error parsing session data:', error);
+        }
+    }
+    
+    // Try URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookingData = urlParams.get('data');
+    console.log('URL data:', bookingData);
+    
+    if (bookingData) {
+        try {
+            const booking = JSON.parse(decodeURIComponent(bookingData));
+            console.log('Booking data from URL:', booking);
+            displayBooking(booking);
+            return;
+        } catch (error) {
+            console.error('Error parsing URL data:', error);
+        }
+    }
+    
+    console.error('No booking data available in session storage or URL');
+    document.getElementById('bookingId').textContent = 'Unable to load booking details. Please contact support.';
+});
+
+function displayBooking(booking) {
+    console.log('Displaying booking:', booking);
+    
+    // Get photographer info
+    const photographer = photographerMap[booking.photographer_id] || 
+                        { name: booking.photographer_id, rate: 150 };
+    
+    console.log('Photographer info:', photographer);
+    
+    // Format date
+    let formattedDate = 'TBD';
+    try {
+        const eventDate = new Date(booking.event_date);
+        if (!isNaN(eventDate.getTime())) {
+            formattedDate = eventDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        } else {
+            // Try alternative parsing
+            formattedDate = booking.event_date;
+        }
+    } catch (e) {
+        console.error('Date formatting error:', e);
+        formattedDate = booking.event_date || 'TBD';
+    }
+    
+    console.log('Formatted date:', formattedDate);
+    
+    // Calculate estimated cost (4 hours * hourly rate)
+    const estimatedCost = 4 * photographer.rate;
+    
+    // Update DOM with error checking
+    try {
+        document.getElementById('bookingId').textContent = booking.booking_id ? booking.booking_id.substring(0, 12) : 'N/A';
+        document.getElementById('photographerName').textContent = photographer.name || 'Unknown';
+        document.getElementById('eventType').textContent = formatEventType(booking.event_type || 'UNKNOWN');
+        document.getElementById('eventDate').textContent = formattedDate;
+        document.getElementById('hourlyRate').textContent = '$' + (photographer.rate || '0');
+        document.getElementById('estimatedCost').textContent = '$' + estimatedCost;
+        
+        console.log('DOM updated successfully');
+    } catch (e) {
+        console.error('DOM update error:', e);
+    }
+    
+    // Show notes if available
+    if (booking.notes && booking.notes.trim()) {
+        document.getElementById('notesSection').classList.remove('d-none');
+        document.getElementById('bookingNotes').textContent = booking.notes;
+    }
+    
+    console.log('Booking display complete');
+}
+</script>
+{% endblock %}
